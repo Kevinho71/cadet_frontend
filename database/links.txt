@@ -1,0 +1,193 @@
+IMÁGENES HERO / BANNERS PRINCIPALES
+2. Hero HomePage - Networking Profesional
+URL: https://images.unsplash.com/photo-1758520144420-3e5b22e9b9a4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxidXNpbmVzcyUyMG5ldHdvcmtpbmclMjBwcm9mZXNzaW9uYWxzfGVufDF8fHx8MTc2NDc1MjU3OXww&ixlib=rb-4.1.0&q=80&w=1080
+Uso: Imagen de fondo del hero de la página principal (HomePage)
+Archivo: /pages/HomePage.tsx
+Descripción: Reunión de negocios y gestión
+3. Hero AboutPage - Colaboración de Equipo
+URL: https://images.unsplash.com/photo-1601509876296-aba16d4c10a4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxidXNpbmVzcyUyMHRlYW0lMjBjb2xsYWJvcmF0aW9ufGVufDF8fHx8MTc2NDc2ODQ3MXww&ixlib=rb-4.1.0&q=80&w=1080
+Uso: Imagen de fondo del hero de la página "Nosotros"
+Archivo: /pages/AboutPage.tsx
+Descripción: Equipo CADET trabajando
+4. Hero AffiliationPage - Oficina Corporativa
+URL: https://images.unsplash.com/photo-1497366216548-37526070297c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1920
+Uso: Imagen de fondo del hero de la página de Afiliación
+Archivo: /pages/AffiliationPage.tsx
+Descripción: Imagen corporativa/negocios
+5. Hero NewsPage - Noticias Empresariales
+URL: https://images.unsplash.com/photo-1504711434969-e33886168f5c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1920
+Uso: Imagen de fondo del hero de la página de Noticias
+Archivo: /pages/NewsPage.tsx
+Descripción: Noticias y actualidad
+6. Hero NewsAndEventsPage - Noticias y Eventos
+URL: https://images.unsplash.com/photo-1504711434969-e33886168f5c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1920
+Uso: Imagen de fondo del hero de la página de Noticias y Eventos
+Archivo: /pages/NewsAndEventsPage.tsx
+Descripción: Noticias y eventos CADET
+7. Hero PsychologistsPage - Profesionales
+URL: https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1920
+Uso: Imagen de fondo del hero de la página de Directorio
+Archivo: /pages/PsychologistsPage.tsx
+Descripción: Profesionales (psicólogos - pendiente de actualizar)
+8. Hero ServicesPage - Servicios Profesionales
+URL: https://images.unsplash.com/photo-1497366811353-6870744d04b2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1920
+Uso: Imagen de fondo del hero de la página de Servicios
+Archivo: /pages/ServicesPage.tsx
+Descripción: Servicios profesionales
+9. Hero AffiliatedCompaniesPage - Empresas Afiliadas (imagen de fondo en URL de CSS)
+URL: https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1920
+Uso: Imagen de fondo en el banner hero de Empresas Afiliadas
+Archivo: /pages/AffiliatedCompaniesPage.tsx
+Descripción: Oficina de negocios
+10. Hero Home.tsx (antigua versión)
+URL: https://images.unsplash.com/photo-1758273241090-b7d744465ce6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwc3ljaG9sb2dpc3QlMjB0aGVyYXB5JTIwc2Vzc2lvbnxlbnwxfHx8fDE3NjQwMDYyNzJ8MA&ixlib=rb-4.1.0&q=80&w=1080
+Uso: Hero antiguo (posiblemente obsoleto)
+Archivo: /pages/Home.tsx
+Descripción: Therapy session (contenido antiguo de psicólogos)
+11. Hero Landing Component
+URL: https://images.unsplash.com/photo-1758273241090-b7d744465ce6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwc3ljaG9sb2dpc3QlMjB0aGVyYXB5JTIwc2Vzc2lvbnxlbnwxfHx8fDE3NjQwMDYyNzJ8MA&ixlib=rb-4.1.0&q=80&w=1080
+Uso: Hero component del landing
+Archivo: /components/landing/Hero.tsx
+Descripción: Psicólogo en sesión terapéutica (contenido antiguo)
+FOTOS DEL EQUIPO DIRECTIVO
+12. Presidente Ejecutivo - Lic. Carlos Mendoza / Lic. Patricia Rojas
+URL: https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop
+Uso: Foto del Presidente/a Ejecutivo/a
+Archivos:
+/pages/AboutPage.tsx - Lic. Carlos Mendoza
+/pages/HomePage.tsx - Lic. Miguel Castillo (Director Académico)
+/components/landing/About.tsx - Dr. Miguel Castillo
+/data/mockData.ts - Roberto Fernández (Administrador)
+/contexts/AuthContext.tsx - Foto de usuario logueado
+13. Directora Académica - Lic. María González / Dra. Patricia Rojas
+URL: https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&h=400&fit=crop
+Uso: Foto de la Directora Académica
+Archivos:
+/pages/AboutPage.tsx - Lic. María González
+/pages/HomePage.tsx - Lic. Patricia Rojas
+/components/landing/About.tsx - Dra. Patricia Rojas
+/data/mockData.ts - Carla Jiménez (Administradora)
+14. Secretaria General - Lic. Ana Pérez / Lic. Sofía Herrera
+URL: https://images.unsplash.com/photo-1551836022-deb4988cc6c0?w=400&h=400&fit=crop
+Uso: Foto de la Secretaria General
+Archivos:
+/pages/AboutPage.tsx - Lic. Ana Pérez
+/pages/HomePage.tsx - Lic. Sofía Herrera
+/components/landing/About.tsx - Lic. Sofía Herrera
+/data/mockData.ts - Mónica Álvarez (Administradora)
+15. Director de Finanzas - Lic. Roberto Vargas / Lic. Ricardo Monge
+URL: https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop
+Uso: Foto del Director de Finanzas
+Archivos:
+/pages/AboutPage.tsx - Lic. Roberto Vargas
+/pages/HomePage.tsx - Lic. Ricardo Monge
+/components/landing/About.tsx - Dr. Ricardo Monge
+/data/mockData.ts - Fernando López (Administrador)
+/data/affiliatedCompanies.ts - Logo de "Librería Pedagógica" (empresa afiliada)
+FOTOS DE ADMINISTRADORES EN DIRECTORIO
+16. María Fernández - Administradora de Empresas
+URL: https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&h=400&fit=crop
+Uso: Foto de perfil de administradora en el directorio
+Archivo: /data/mockData.ts
+Especialidad: Planificación Estratégica
+17. Carlos Mendoza - Administrador de Empresas
+URL: https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&h=400&fit=crop
+Uso: Foto de perfil de administrador en el directorio
+Archivo: /data/mockData.ts
+Especialidad: Recursos Humanos
+IMÁGENES DE NOTICIAS
+18. Noticia - Metodologías Ágiles
+URL: https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=600&fit=crop
+Uso: Imagen de la noticia sobre metodologías ágiles
+Archivo: /data/mockData.ts
+Categoría: Actualidad
+19. Noticia - Alianza Estratégica
+URL: https://images.unsplash.com/photo-1577962917302-cd874c4e3169?w=800&h=600&fit=crop
+Uso: Imagen de la noticia sobre alianza con sector industrial
+Archivo: /data/mockData.ts
+Categoría: Institucional
+20. Noticia - Seminario de Liderazgo
+URL: https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=800&h=600&fit=crop
+Uso: Imagen del seminario de liderazgo
+Archivo: /data/mockData.ts
+Categoría: Capacitación
+21. Noticia - Gala de Reconocimiento
+URL: https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=800&h=600&fit=crop
+Uso: Imagen del evento de reconocimiento profesional
+Archivo: /data/mockData.ts
+Categoría: Eventos
+IMÁGENES DE EVENTOS
+22. Evento - Taller de Planificación Estratégica (usado en 3 archivos)
+URL: https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=400&h=200&fit=crop
+Uso: Imagen de eventos de capacitación/talleres
+Archivos:
+/components/admin/AdminEvents.tsx - "Taller Avanzado de Planificación Estratégica"
+/components/psychologist/EventsView.tsx - "Taller de Actualización Profesional"
+23. Evento - Seminario Online (usado en 2 archivos)
+URL: https://images.unsplash.com/photo-1511578314322-379afb476865?w=400&h=200&fit=crop
+Uso: Imagen de seminarios virtuales
+Archivos:
+/components/admin/AdminEvents.tsx - "Seminario Online: Innovación Empresarial"
+/components/psychologist/EventsView.tsx - "Seminario Online: Liderazgo Digital"
+24. Evento - Conferencia Anual (usado en 2 archivos)
+URL: https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=400&h=200&fit=crop
+Uso: Imagen de conferencias y eventos grandes
+Archivos:
+/components/admin/AdminEvents.tsx - "Conferencia Anual CADET 2024"
+/components/psychologist/EventsView.tsx - "Conferencia Internacional Virtual"
+25. Evento - Taller de Administración (NewsAndEventsPage)
+URL: https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&h=600&fit=crop
+Uso: Imagen del taller de planificación estratégica
+Archivo: /pages/NewsAndEventsPage.tsx
+Categoría: Capacitación
+26. Evento - Congreso Anual
+URL: https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&h=600&fit=crop
+Uso: Imagen del congreso anual
+Archivo: /pages/NewsAndEventsPage.tsx
+Categoría: Congreso
+27. Evento - Seminario de Finanzas
+URL: https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop
+Uso: Imagen del seminario sobre gestión financiera
+Archivo: /pages/NewsAndEventsPage.tsx
+Categoría: Seminario
+LOGOS DE EMPRESAS AFILIADAS
+28. Restaurant El Parrillón
+URL: https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=200&h=200&fit=crop
+Uso: Logo de empresa afiliada - Restaurante
+Archivo: /data/affiliatedCompanies.ts
+Descuento: 15%
+29. Hotel Los Parrales
+URL: https://images.unsplash.com/photo-1566073771259-6a8506099945?w=200&h=200&fit=crop
+Uso: Logo de empresa afiliada - Hotel
+Archivo: /data/affiliatedCompanies.ts
+Descuento: 20%
+30. Clínica Dental Sonrisa
+URL: https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=200&h=200&fit=crop
+Uso: Logo de empresa afiliada - Salud
+Archivo: /data/affiliatedCompanies.ts
+Descuento: 25%
+31. Librería Pedagógica
+URL: https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop
+Uso: Logo de empresa afiliada - Educación
+Archivo: /data/affiliatedCompanies.ts
+Descuento: 10%
+32. Gimnasio FitZone
+URL: https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=200&h=200&fit=crop
+Uso: Logo de empresa afiliada - Salud/Fitness
+Archivo: /data/affiliatedCompanies.ts
+Descuento: 30%
+33. Café Cultura
+URL: https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=200&h=200&fit=crop
+Uso: Logo de empresa afiliada - Restaurante/Café
+Archivo: /data/affiliatedCompanies.ts
+Descuento: 12%
+34. Boutique Ejecutiva
+URL: https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=200&h=200&fit=crop
+Uso: Logo de empresa afiliada - Retail/Moda
+Archivo: /data/affiliatedCompanies.ts
+Descuento: 18%
+35. Servicios Contables ProConta
+URL: https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=200&h=200&fit=crop
+Uso: Logo de empresa afiliada - Servicios Profesionales
+Archivo: /data/affiliatedCompanies.ts
+Descuento: 20%
