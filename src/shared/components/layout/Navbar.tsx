@@ -40,8 +40,8 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? 'bg-white/95 backdrop-blur-md shadow-md' : 'bg-white'
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        isScrolled ? 'bg-white/95 backdrop-blur-md shadow-lg border-b border-primary/10' : 'bg-white shadow-sm'
       }`}
     >
       <div className="container mx-auto px-4">
@@ -71,7 +71,7 @@ export function Navbar() {
                 to={item.href}
                 className="relative group"
               >
-                <span className={`px-4 py-2 block text-sm font-medium transition-colors ${
+                <span className={`px-4 py-2 block text-sm font-medium transition-all duration-300 group-hover:scale-105 ${
                   isActive(item.href)
                     ? 'text-primary'
                     : 'text-gray-600 hover:text-primary'
@@ -79,8 +79,9 @@ export function Navbar() {
                   {item.name}
                 </span>
                 {isActive(item.href) && (
-                  <div className="absolute bottom-0 left-0 right-0 h-1 bg-primary rounded-t-full"></div>
+                  <div className="absolute bottom-0 left-5 right-5 h-1 bg-emerald-800 rounded-t-full animate-in slide-in-from-bottom-2 duration-300"></div>
                 )}
+                <div className="absolute bottom-0 left-5 right-5 h-1 bg-primary rounded-t-full scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-center"></div>
               </Link>
             ))}
           </nav>
@@ -90,15 +91,15 @@ export function Navbar() {
             {/* Theme Toggle */}
             <button
               onClick={toggleTheme}
-              className="p-2 rounded-lg text-gray-600 hover:text-primary hover:bg-primary/5 transition-colors"
+              className="p-2 rounded-lg text-gray-600 hover:text-primary hover:bg-primary/10 hover:scale-110 transition-all duration-300 hover:shadow-md"
               aria-label="Toggle theme"
             >
-              {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+              {isDark ? <Sun className="w-5 h-5 transition-transform duration-300 hover:rotate-45" /> : <Moon className="w-5 h-5 transition-transform duration-300 hover:rotate-12" />}
             </button>
 
             {/* Oficina Virtual Button - Desktop */}
             <Link to={ROUTES.LOGIN} className="hidden lg:block">
-              <Button className="bg-primary hover:bg-primary/90">
+              <Button className="bg-emerald hover:bg-emerald/90">
                 <LogIn className="w-4 h-4 mr-2" />
                 Oficina Virtual
               </Button>
@@ -121,18 +122,19 @@ export function Navbar() {
 
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div className="lg:hidden py-4 border-t">
+          <div className="lg:hidden py-4 border-t animate-in slide-in-from-top-4 duration-300">
             <nav className="flex flex-col space-y-2">
-              {navigation.map((item) => (
+              {navigation.map((item, index) => (
                 <Link
                   key={item.name}
                   to={item.href}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className={`px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
+                  className={`px-4 py-3 rounded-lg text-sm font-medium transition-all duration-300 hover:scale-[1.02] hover:shadow-md ${
                     isActive(item.href)
                       ? 'text-primary bg-primary/10'
                       : 'text-gray-600 hover:text-primary hover:bg-primary/5'
                   }`}
+                  style={{ animationDelay: `${index * 50}ms` }}
                 >
                   {item.name}
                 </Link>

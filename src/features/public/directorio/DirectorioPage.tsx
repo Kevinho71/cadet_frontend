@@ -14,6 +14,7 @@ import {
   Globe,
   Linkedin,
   Facebook,
+  Instagram,
   MessageCircle,
   Calendar,
   ArrowLeft,
@@ -432,6 +433,22 @@ export function DirectorioPage() {
                         </a>
                       </Button>
                     )}
+                    {selectedPerfil.instagramUrl && (
+                      <Button
+                        variant="outline"
+                        className="w-full justify-start border-primary text-primary hover:bg-primary hover:text-white"
+                        asChild
+                      >
+                        <a
+                          href={selectedPerfil.instagramUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <MessageCircle className="w-4 h-4 mr-2" />
+                          Instagram
+                        </a>
+                      </Button>
+                    )}
                     {selectedPerfil.sitioWeb && (
                       <Button
                         variant="outline"
@@ -519,7 +536,7 @@ export function DirectorioPage() {
                 variant={selectedSector === 'Todos' ? 'default' : 'outline'}
                 onClick={() => setSelectedSector('Todos')}
                 className={
-                  selectedSector === 'Todos' ? 'bg-primary hover:bg-primary/90' : ''
+                  selectedSector === 'Todos' ? 'bg-emerald-100 hover:bg-emerald/90' : ''
                 }
               >
                 <Building2 className="w-4 h-4 mr-2" />
@@ -532,7 +549,7 @@ export function DirectorioPage() {
                   variant={selectedSector === sector.nombre ? 'default' : 'outline'}
                   onClick={() => setSelectedSector(sector.nombre)}
                   className={
-                    selectedSector === sector.nombre ? 'bg-primary hover:bg-primary/90' : ''
+                    selectedSector === sector.nombre ? 'bg-emerald-100 hover:bg-primary/90' : ''
                   }
                 >
                   {sector.nombre}
@@ -570,7 +587,7 @@ export function DirectorioPage() {
                 variant={selectedEspecialidad === 'Todas' ? 'default' : 'outline'}
                 onClick={() => setSelectedEspecialidad('Todas')}
                 className={
-                  selectedEspecialidad === 'Todas' ? 'bg-primary hover:bg-primary/90' : ''
+                  selectedEspecialidad === 'Todas' ? 'bg-emerald-100 hover:bg-primary/90' : ''
                 }
               >
                 <Award className="w-4 h-4 mr-2" />
@@ -583,7 +600,7 @@ export function DirectorioPage() {
                   variant={selectedEspecialidad === especialidad.nombre ? 'default' : 'outline'}
                   onClick={() => setSelectedEspecialidad(especialidad.nombre)}
                   className={
-                    selectedEspecialidad === especialidad.nombre ? 'bg-primary hover:bg-primary/90' : ''
+                    selectedEspecialidad === especialidad.nombre ? 'bg-emerald-100 hover:bg-primary/90' : ''
                   }
                 >
                   {especialidad.nombre}
@@ -615,7 +632,7 @@ export function DirectorioPage() {
       </section>
 
       {/* Resultados */}
-      <section className="py-16 bg-gray-50">
+      <section className="py-16 bg-gray-100">
         <div className="container mx-auto px-4">
           {loading ? (
             <div className="text-center py-12">
@@ -647,11 +664,12 @@ export function DirectorioPage() {
                   {filteredPerfiles.map((perfil) => (
                     <div
                       key={perfil.id}
-                      className="bg-white rounded-2xl p-6 shadow-md hover:shadow-xl transition-all duration-300 border border-gray-200"
+                      className="bg-white rounded-2xl p-6 shadow-md hover:shadow-2xl transition-all duration-300 border border-gray-200 hover:border-primary/50 hover:-translate-y-2 cursor-pointer group"
+                      onClick={() => handleViewProfile(perfil)}
                     >
                       {/* Avatar y Título */}
                       <div className="flex flex-col items-center mb-4">
-                        <Avatar className="w-24 h-24 mb-3 border-4 border-primary/20">
+                        <Avatar className="w-24 h-24 mb-3 border-4 border-primary/20 group-hover:border-primary group-hover:scale-110 transition-all duration-300">
                           <AvatarImage 
                             src={getImageUrl(perfil.fotoPerfilUrl)} 
                             alt={perfil.nombre || perfil.tituloProfesional} 
@@ -672,7 +690,7 @@ export function DirectorioPage() {
 
                       {/* Especialidad */}
                       {perfil.especialidades && perfil.especialidades.length > 0 && (
-                        <Badge className="w-full justify-center mb-4 bg-primary/10 text-primary border-0 hover:bg-primary/20 uppercase text-xs font-bold">
+                        <Badge className="w-full justify-center mb-4 bg-primary/10 text-primary border-0 hover:bg-primary hover:text-white transition-all duration-300 uppercase text-xs font-bold">
                           {perfil.especialidades[0].nombre}
                         </Badge>
                       )}

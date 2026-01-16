@@ -90,6 +90,19 @@
   --chart-5: 27 87% 67%;
 }
 
+/* Placeholders más tenues */
+::placeholder {
+  color: rgb(156 163 175) !important; /* gray-400 */
+  opacity: 0.8 !important;
+}
+
+input::placeholder,
+textarea::placeholder,
+select:invalid {
+  color: rgb(156 163 175) !important; /* gray-400 */
+  opacity: 0.8 !important;
+}
+
 .dark {
   --background: 222 47% 11%;
   --foreground: 210 40% 98%;

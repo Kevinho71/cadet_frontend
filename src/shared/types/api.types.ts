@@ -275,11 +275,14 @@ export interface CatalogoResponseDTO {
   direccion: string;
   descuentos: string[];
   tipo: string;
-  longitud: string;
-  latitud: string;
+  longitud: string | null;
+  latitud: string | null;
   estado: number;
   logoUrl: string;
   imagenesUrls: string[];
+  pais?: number;
+  departamento?: number;
+  provincia?: number;
 }
 
 export interface CatalogoDTO {
@@ -292,6 +295,9 @@ export interface CatalogoDTO {
   longitud?: string;
   latitud?: string;
   estado: number;
+  pais?: number;
+  departamento?: number;
+  provincia?: number;
 }
 
 // ============================================================================
@@ -305,12 +311,34 @@ export interface LoginRequest {
 
 export interface LoginResponse {
   token: string;
-  user: UsuarioResponseDTO;
+  email: string;
+  personaId: number;
+  username: string;
 }
 
 export interface AuthUser {
   id: number;
   username: string;
   email: string;
+  roles: string[];
+}
+
+// ============================================================================
+// OAUTH2
+// ============================================================================
+
+export interface OAuth2CallbackParams {
+  token?: string;
+  personaId?: string;
+  email?: string;
+  isNewUser?: string;
+  error?: string;
+}
+
+export interface OAuth2User {
+  token: string;
+  personaId: number;
+  email: string;
+  isNewUser: boolean;
   roles: string[];
 }

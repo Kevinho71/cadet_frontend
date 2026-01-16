@@ -73,7 +73,7 @@ CREATE TABLE anio (
 CREATE TABLE persona (
     id SERIAL PRIMARY KEY,
     estado INTEGER DEFAULT 1,
-    celular VARCHAR(50),
+    celular INTEGER,
     ci VARCHAR(50),
     email VARCHAR(255),
     nombrecompleto VARCHAR(255),
@@ -107,11 +107,10 @@ CREATE TABLE usuarios_roles (
 CREATE TABLE socio (
     id SERIAL PRIMARY KEY,
     estado INTEGER DEFAULT 1,
-    codigo VARCHAR(100),
+    codigo INTEGER,
     fechaemision DATE,
     fechaexpiracion DATE,
     imagen VARCHAR(500), -- Foto carnet para credencial
-    imagen_drive_id VARCHAR(200),
     lejendario VARCHAR(100),
     linkqr VARCHAR(500),
     matricula VARCHAR(100),
@@ -133,7 +132,7 @@ CREATE TABLE socio (
 CREATE TABLE catalogo (
     id SERIAL PRIMARY KEY,
     estado INTEGER DEFAULT 1,
-    codigo VARCHAR(100),
+    codigo INTEGER,
     descripcion TEXT,
     direccion VARCHAR(500),
     dominio VARCHAR(255),
@@ -142,7 +141,6 @@ CREATE TABLE catalogo (
     nit VARCHAR(50),
     nombre VARCHAR(255),
     nombrelogo VARCHAR(255),
-    nombrelogo_drive_id VARCHAR(200),
     tipo VARCHAR(100),
     fk_departamento INTEGER,
     fk_pais INTEGER,
@@ -155,9 +153,8 @@ CREATE TABLE catalogo (
 CREATE TABLE imagencatalogo (
     id SERIAL PRIMARY KEY,
     estado INTEGER DEFAULT 1,
-    codigo VARCHAR(100),
+    codigo INTEGER,
     imagen VARCHAR(500),
-    imagen_drive_id VARCHAR(200),
     fk_catalogo INTEGER,
     CONSTRAINT fk_imagencatalogo_catalogo FOREIGN KEY (fk_catalogo) REFERENCES catalogo(id) ON DELETE CASCADE
 );
@@ -177,17 +174,17 @@ CREATE TABLE socio_catalogos (
 CREATE TABLE perfil_socio (
     id SERIAL PRIMARY KEY,
     fk_socio INTEGER NOT NULL UNIQUE,
+    nombre_completo VARCHAR(200),
+    email VARCHAR(150),
+    telefono VARCHAR(20),
     titulo_profesional VARCHAR(100),
-    especialidad VARCHAR(200),
     anos_experiencia INTEGER,
     resumen_profesional TEXT,
     modalidad_trabajo VARCHAR(20),
     ciudad VARCHAR(100),
     zona VARCHAR(200),
     foto_perfil VARCHAR(500),
-    foto_perfil_drive_id VARCHAR(200),
     foto_banner VARCHAR(500),
-    foto_banner_drive_id VARCHAR(200),
     linkedin_url VARCHAR(300),
     facebook_url VARCHAR(300),
     twitter_url VARCHAR(300),
@@ -212,7 +209,6 @@ CREATE TABLE especialidades (
     nombre VARCHAR(200) NOT NULL UNIQUE,
     descripcion TEXT,
     origen VARCHAR(20) DEFAULT 'SISTEMA',
-    orden INTEGER DEFAULT 0,
     estado INTEGER DEFAULT 1,
     fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
@@ -242,7 +238,6 @@ CREATE TABLE socio_servicios (
     fk_perfil_socio INTEGER NOT NULL,
     fk_servicio INTEGER NOT NULL,
     destacado BOOLEAN DEFAULT false,
-    orden INTEGER DEFAULT 0,
     fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_socio_serv_perfil FOREIGN KEY (fk_perfil_socio) REFERENCES perfil_socio(id) ON DELETE CASCADE,
     CONSTRAINT fk_socio_serv_servicio FOREIGN KEY (fk_servicio) REFERENCES servicios(id) ON DELETE CASCADE,
@@ -314,7 +309,6 @@ CREATE TABLE socio_idiomas (
     fk_perfil_socio INTEGER NOT NULL,
     fk_idioma INTEGER NOT NULL,
     nivel VARCHAR(20) NOT NULL,
-    orden INTEGER DEFAULT 0,
     CONSTRAINT fk_socio_idioma_perfil FOREIGN KEY (fk_perfil_socio) REFERENCES perfil_socio(id) ON DELETE CASCADE,
     CONSTRAINT fk_socio_idioma_idioma FOREIGN KEY (fk_idioma) REFERENCES idiomas(id) ON DELETE CASCADE,
     CONSTRAINT uk_socio_idioma UNIQUE (fk_perfil_socio, fk_idioma)
@@ -332,7 +326,6 @@ CREATE TABLE documentos (
     tipo VARCHAR(50),                   -- 'requisito', 'certificado', 'factura', 'otro'
     
     archivo_url VARCHAR(500) NOT NULL,  -- URL del PDF/Imagen
-    archivo_drive_id VARCHAR(200),
     mime_type VARCHAR(100),             -- 'application/pdf', 'image/jpeg'
     
     estado INTEGER DEFAULT 1,           -- 1: Activo, 2: En revisión
@@ -370,7 +363,6 @@ CREATE TABLE publicacion_imagenes (
     fk_publicacion INTEGER NOT NULL,
     
     imagen_url VARCHAR(500) NOT NULL,
-    imagen_drive_id VARCHAR(200),
     
     es_portada BOOLEAN DEFAULT false,   -- true para la imagen principal
     orden INTEGER DEFAULT 0,            -- Para ordenar la galería

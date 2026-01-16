@@ -13,6 +13,9 @@ import {
   Store,
   ExternalLink,
   Percent,
+  Eye,
+  CheckCircle2,
+  ImageIcon,
 } from 'lucide-react';
 import { catalogoService } from '@/shared/api/catalogoService';
 import type { CatalogoResponseDTO } from '@/shared/types/api.types';
@@ -38,7 +41,7 @@ export function BeneficiosPage() {
     const fetchData = async () => {
       try {
         setLoading(true);
-        const data = await catalogoService.getAll();
+        const data = await catalogoService.getActive();
         setEmpresas(data);
         setFilteredEmpresas(data);
       } catch (err) {
@@ -113,133 +116,166 @@ export function BeneficiosPage() {
     const descuentos = parseDescuentos(selectedEmpresa.descuentos || []);
 
     return (
-      <div className="beneficios-detail-view bg-white min-h-screen">
-        {/* Header con botón volver */}
-        <div className="border-b bg-gray-50">
-          <div className="container mx-auto px-4 py-4">
-            <Button
-              variant="ghost"
-              onClick={handleBackToList}
-              className="text-primary hover:text-primary/80"
-            >
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              Volver al listado
-            </Button>
-          </div>
+      <div className="beneficios-detail-view bg-gray-50/50 min-h-screen pb-20">
+        
+        {/* Banner Hero Immersive */}
+        <div className="relative w-full h-[350px] md:h-[450px]">
+            {/* Background Image con Overlay */}
+            <div className="absolute inset-0">
+                {selectedEmpresa.imagenesUrls && selectedEmpresa.imagenesUrls.length > 0 ? (
+                    <img
+                        src={getImageUrl(selectedEmpresa.imagenesUrls[0])}
+                        alt={selectedEmpresa.nombre}
+                        className="w-full h-full object-cover"
+                    />
+                ) : (
+                    <div className="w-full h-full bg-gradient-to-br from-slate-800 to-slate-900" />
+                )}
+                {/* Gradiente oscuro para legibilidad */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent" />
+            </div>
+
+            {/* Navbar Flotante sobre el banner */}
+            <div className="absolute top-0 left-0 w-full p-6 z-20">
+                <Button
+                    onClick={handleBackToList}
+                    className="bg-white/20 backdrop-blur-md hover:bg-white/30 text-white border-0 rounded-full pl-3 pr-5"
+                >
+                    <ArrowLeft className="w-5 h-5 mr-2" />
+                    Volver al catálogo
+                </Button>
+            </div>
+
+            {/* Info Principal sobre el banner */}
+            <div className="absolute bottom-0 left-0 w-full container mx-auto px-4 pb-10 z-10">
+                <div className="flex flex-col md:flex-row items-end gap-6">
+                    {/* Logo Flotante */}
+                    <div className="relative -mb-16 md:mb-0 shrink-0">
+                        <Avatar className="w-32 h-32 md:w-40 md:h-40 border-4 border-white shadow-2xl rounded-2xl bg-white">
+                            <AvatarImage 
+                                src={getImageUrl(selectedEmpresa.logoUrl)} 
+                                className="object-contain p-2"
+                            />
+                            <AvatarFallback className="bg-slate-100 text-slate-600 text-3xl font-bold rounded-2xl">
+                                {getInitials(selectedEmpresa.nombre)}
+                            </AvatarFallback>
+                        </Avatar>
+                    </div>
+
+                    {/* Textos */}
+                    <div className="flex-1 text-white mb-4 md:mb-2">
+                        <div className="flex flex-wrap items-center gap-3 mb-2">
+                            {selectedEmpresa.tipo && (
+                                <Badge className="bg-primary hover:bg-primary text-white border-none px-3 py-1 text-sm">
+                                    {selectedEmpresa.tipo}
+                                </Badge>
+                            )}
+                            <Badge variant="outline" className="text-white border-white/40 bg-white/10 backdrop-blur-sm">
+                                Socio Verificado
+                            </Badge>
+                        </div>
+                        <h1 className="text-4xl md:text-5xl font-bold mb-2 shadow-sm">
+                            {selectedEmpresa.nombre}
+                        </h1>
+                        {selectedEmpresa.direccion && (
+                            <div className="flex items-center text-white/80 text-sm md:text-base">
+                                <MapPin className="w-4 h-4 mr-2" />
+                                {selectedEmpresa.direccion}
+                            </div>
+                        )}
+                    </div>
+                </div>
+            </div>
         </div>
 
-        {/* Banner / Imágenes */}
-        {selectedEmpresa.imagenesUrls && selectedEmpresa.imagenesUrls.length > 0 && (
-          <div className="relative h-64 md:h-80 w-full overflow-hidden bg-gradient-to-br from-primary/20 to-primary/5">
-            <img
-              src={getImageUrl(selectedEmpresa.imagenesUrls[0])}
-              alt={selectedEmpresa.nombre}
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
-          </div>
-        )}
-
         {/* Contenido Principal */}
-        <div className="container mx-auto px-4 pb-16">
-          {/* Header con Logo y Info */}
-          <div className="relative -mt-20 md:-mt-24 mb-8">
-            <div className="bg-white rounded-2xl shadow-lg p-6 md:p-8">
-              <div className="flex flex-col md:flex-row gap-6 items-start">
-                <Avatar className="w-32 h-32 border-4 border-white shadow-lg rounded-xl">
-                  <AvatarImage 
-                    src={getImageUrl(selectedEmpresa.logoUrl)} 
-                    className="object-contain p-2"
-                  />
-                  <AvatarFallback className="bg-primary/10 text-primary text-2xl font-bold rounded-xl">
-                    {getInitials(selectedEmpresa.nombre)}
-                  </AvatarFallback>
-                </Avatar>
-                <div className="flex-1">
-                  <h1 className="text-3xl font-bold text-gray-900 mb-2">
-                    {selectedEmpresa.nombre}
-                  </h1>
-                  {selectedEmpresa.tipo && (
-                    <Badge className="bg-primary text-white mb-3 capitalize">
-                      {selectedEmpresa.tipo}
-                    </Badge>
-                  )}
-                  {selectedEmpresa.descripcion && (
-                    <p className="text-gray-600 mb-3">{selectedEmpresa.descripcion}</p>
-                  )}
-                  {selectedEmpresa.direccion && (
-                    <div className="flex items-start text-sm text-gray-600">
-                      <MapPin className="w-4 h-4 mr-2 mt-0.5 text-primary" />
-                      <span>{selectedEmpresa.direccion}</span>
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
-          </div>
+        <div className="container mx-auto px-4 mt-20 md:mt-12">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            {/* Columna Izquierda: Beneficios */}
+            <div className="lg:col-span-2 space-y-8">
+              
+              {/* Sección de Descripción */}
+              {selectedEmpresa.descripcion && (
+                  <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                      <h3 className="text-lg font-bold text-gray-900 mb-3 flex items-center">
+                          <Building2 className="w-5 h-5 mr-2 text-primary" />
+                          Sobre la empresa
+                      </h3>
+                      <p className="text-gray-600 leading-relaxed">
+                          {selectedEmpresa.descripcion}
+                      </p>
+                  </div>
+              )}
 
-          {/* Grid de Contenido */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {/* Columna Principal - Beneficios */}
-            <div className="lg:col-span-2 space-y-6">
-              {/* Descuentos y Beneficios */}
-              <div className="bg-white rounded-xl p-6 md:p-8 shadow-md border">
+              {/* Sección de Descuentos (Estilo Cupón) */}
+              <div>
                 <h2 className="text-2xl font-bold text-gray-900 mb-6 flex items-center">
                   <Gift className="w-6 h-6 mr-3 text-primary" />
-                  Beneficios Exclusivos para Socios CADET
+                  Beneficios Disponibles
                 </h2>
 
                 {descuentos.length > 0 ? (
-                  <div className="space-y-4">
+                  <div className="grid gap-4">
                     {descuentos.map((descuento, index) => (
                       <div
                         key={index}
-                        className="bg-gradient-to-r from-primary/5 to-green-50 rounded-lg p-5 border-l-4 border-primary hover:shadow-md transition-shadow"
+                        className="group relative bg-white rounded-2xl p-0 shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-all hover:border-primary/30"
                       >
-                        <div className="flex items-start gap-4">
-                          <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center flex-shrink-0">
-                            <Percent className="w-6 h-6 text-white" />
-                          </div>
-                          <div className="flex-1">
-                            <p className="text-lg font-semibold text-gray-900 leading-relaxed">
-                              {descuento}
-                            </p>
-                          </div>
+                        {/* Decoración lateral */}
+                        <div className="absolute left-0 top-0 bottom-0 w-2 bg-gradient-to-b from-primary to-primary/60" />
+                        
+                        <div className="flex flex-col md:flex-row items-center p-6 pl-8 gap-6">
+                            <div className="w-14 h-14 bg-green-50 rounded-full flex items-center justify-center shrink-0 border border-green-100 group-hover:scale-110 transition-transform">
+                                <Percent className="w-7 h-7 text-green-600" />
+                            </div>
+                            
+                            <div className="flex-1 text-center md:text-left">
+                                <p className="text-xl font-bold text-gray-800 mb-1">
+                                    {descuento}
+                                </p>
+                                <p className="text-sm text-gray-500 flex items-center justify-center md:justify-start gap-1">
+                                    <CheckCircle2 className="w-3 h-3 text-green-500" />
+                                    Válido presentando credencial digital
+                                </p>
+                            </div>
+                            
+                            {/* Botón Canjear eliminado según solicitud */}
                         </div>
+                        
+                        {/* Círculos decorativos efecto "Ticket" */}
+                        <div className="absolute -left-3 top-1/2 -translate-y-1/2 w-6 h-6 bg-gray-50 rounded-full" />
+                        <div className="absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 bg-gray-50 rounded-full" />
                       </div>
                     ))}
                   </div>
                 ) : (
-                  <div className="text-center py-8 text-gray-500">
-                    <Tag className="w-12 h-12 mx-auto mb-3 text-gray-400" />
-                    <p>No hay descuentos registrados actualmente.</p>
+                  <div className="bg-white rounded-2xl p-10 text-center border border-dashed border-gray-300">
+                    <Tag className="w-12 h-12 mx-auto mb-3 text-gray-300" />
+                    <p className="text-gray-500">No hay descuentos publicados en este momento.</p>
                   </div>
                 )}
-
-                {/* Nota importante */}
-                <div className="mt-6 bg-blue-50 border border-blue-200 rounded-lg p-4">
-                  <p className="text-sm text-blue-900">
-                    <strong>Nota:</strong> Presenta tu carnet de socio CADET vigente para acceder a
-                    estos beneficios exclusivos.
-                  </p>
-                </div>
               </div>
 
               {/* Galería de Imágenes */}
               {selectedEmpresa.imagenesUrls && selectedEmpresa.imagenesUrls.length > 1 && (
-                <div className="bg-white rounded-xl p-6 shadow-md border">
-                  <h2 className="text-xl font-bold text-gray-900 mb-4">Galería</h2>
-                  <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                  <h3 className="text-lg font-bold text-gray-900 mb-4 flex items-center">
+                    <ImageIcon className="w-5 h-5 mr-2 text-primary" />
+                    Galería de fotos
+                  </h3>
+                  <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                     {selectedEmpresa.imagenesUrls.map((imagen, index) => (
                       <div
                         key={index}
-                        className="relative h-40 rounded-lg overflow-hidden bg-gray-100 group"
+                        className="relative aspect-square rounded-xl overflow-hidden bg-gray-100 group cursor-zoom-in"
                       >
                         <img
                           src={getImageUrl(imagen)}
-                          alt={`${selectedEmpresa.nombre} - Imagen ${index + 1}`}
-                          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                          alt={`Galería ${index + 1}`}
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                         />
+                        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors" />
                       </div>
                     ))}
                   </div>
@@ -247,68 +283,65 @@ export function BeneficiosPage() {
               )}
             </div>
 
-            {/* Sidebar */}
-            <div className="space-y-6">
-              {/* Info de la Empresa */}
-              <div className="bg-white rounded-xl p-6 shadow-md border">
-                <h3 className="text-sm font-bold text-gray-900 mb-4 uppercase">
-                  Información
-                </h3>
-                <div className="space-y-3">
-                  {selectedEmpresa.nit && (
-                    <div>
-                      <p className="text-xs text-gray-500 uppercase mb-1">NIT</p>
-                      <p className="text-gray-900 font-medium">{selectedEmpresa.nit}</p>
-                    </div>
-                  )}
-                  {selectedEmpresa.tipo && (
-                    <div>
-                      <p className="text-xs text-gray-500 uppercase mb-1">Categoría</p>
-                      <Badge variant="outline" className="capitalize">
-                        {selectedEmpresa.tipo}
-                      </Badge>
-                    </div>
-                  )}
-                  {selectedEmpresa.direccion && (
-                    <div>
-                      <p className="text-xs text-gray-500 uppercase mb-1">Dirección</p>
-                      <p className="text-gray-700 text-sm">{selectedEmpresa.direccion}</p>
-                    </div>
-                  )}
-                </div>
-              </div>
+            {/* Columna Derecha: Sidebar Sticky */}
+            <div className="lg:col-span-1">
+                <div className="sticky top-6 space-y-6">
+                    
+                    {/* Tarjeta de Información */}
+                    <div className="bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden">
+                        <div className="bg-gray-50 p-4 border-b border-gray-100">
+                            <h3 className="font-semibold text-gray-900">Detalles de Contacto</h3>
+                        </div>
+                        <div className="p-6 space-y-5">
+                            {selectedEmpresa.nit && (
+                                <div>
+                                    <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">NIT</p>
+                                    <p className="font-mono text-gray-700 bg-gray-50 inline-block px-2 py-1 rounded border">
+                                        {selectedEmpresa.nit}
+                                    </p>
+                                </div>
+                            )}
+                            
+                            {selectedEmpresa.direccion && (
+                                <div>
+                                    <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Ubicación</p>
+                                    <p className="text-gray-700 text-sm leading-relaxed">
+                                        {selectedEmpresa.direccion}
+                                    </p>
+                                </div>
+                            )}
 
-              {/* CTA - Usar Beneficio */}
-              <div className="bg-primary/5 rounded-xl p-6 shadow-md border border-primary/30">
-                <h3 className="text-sm font-bold text-gray-900 mb-4 uppercase">
-                  ¿Cómo usar los beneficios?
-                </h3>
-                <ol className="space-y-3 text-sm text-gray-700 mb-4">
-                  <li className="flex items-start">
-                    <span className="w-6 h-6 bg-primary text-white rounded-full flex items-center justify-center text-xs font-bold mr-2 flex-shrink-0">
-                      1
-                    </span>
-                    <span>Visita el establecimiento</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="w-6 h-6 bg-primary text-white rounded-full flex items-center justify-center text-xs font-bold mr-2 flex-shrink-0">
-                      2
-                    </span>
-                    <span>Presenta tu carnet de socio CADET</span>
-                  </li>
-                  <li className="flex items-start">
-                    <span className="w-6 h-6 bg-primary text-white rounded-full flex items-center justify-center text-xs font-bold mr-2 flex-shrink-0">
-                      3
-                    </span>
-                    <span>Disfruta de tu descuento exclusivo</span>
-                  </li>
-                </ol>
-                <Button className="w-full bg-primary hover:bg-primary/90">
-                  <ExternalLink className="w-4 h-4 mr-2" />
-                  Contactar Empresa
-                </Button>
-              </div>
+                            <Button className="w-full bg-slate-900 hover:bg-slate-800 text-white shadow-lg shadow-slate-900/20">
+                                <ExternalLink className="w-4 h-4 mr-2" />
+                                Visitar Sitio Web
+                            </Button>
+                        </div>
+                    </div>
+
+                    {/* Pasos para canjear - CAMBIADO ESTILO: Tarjeta Blanca con Texto Oscuro */}
+                    <div className="bg-white rounded-2xl p-6 shadow-lg border border-gray-100 relative overflow-hidden">
+                        <div className="absolute top-0 right-0 -mr-6 -mt-6 w-24 h-24 bg-primary/5 rounded-full blur-xl" />
+                        
+                        <h3 className="font-bold text-lg mb-4 relative z-10 text-gray-900">¿Cómo usar?</h3>
+                        <ul className="space-y-4 relative z-10">
+                            <li className="flex gap-3">
+                                <span className="w-6 h-6 bg-primary/10 text-primary rounded-full flex items-center justify-center text-sm font-bold shrink-0">1</span>
+                                <p className="text-sm text-gray-600 leading-tight">Visita el establecimiento físico.</p>
+                            </li>
+                            <li className="flex gap-3">
+                                <span className="w-6 h-6 bg-primary/10 text-primary rounded-full flex items-center justify-center text-sm font-bold shrink-0">2</span>
+                                <p className="text-sm text-gray-600 leading-tight">Muestra tu credencial digital desde la App.</p>
+                            </li>
+                            <li className="flex gap-3">
+                                <span className="w-6 h-6 bg-primary/10 text-primary rounded-full flex items-center justify-center text-sm font-bold shrink-0">3</span>
+                                <p className="text-sm text-gray-600 leading-tight">¡Recibe tu descuento al instante!</p>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
             </div>
+
           </div>
         </div>
       </div>
@@ -395,7 +428,8 @@ export function BeneficiosPage() {
                     return (
                       <div
                         key={empresa.id}
-                        className="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border border-gray-200"
+                        onClick={() => handleViewBeneficios(empresa)}
+                        className="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 border border-gray-200 hover:border-primary/50 hover:-translate-y-2 cursor-pointer group"
                       >
                         {/* Imagen de fondo */}
                         {empresa.imagenesUrls && empresa.imagenesUrls.length > 0 && (
@@ -403,10 +437,11 @@ export function BeneficiosPage() {
                             <img
                               src={getImageUrl(empresa.imagenesUrls[0])}
                               alt={empresa.nombre}
-                              className="w-full h-full object-cover"
+                              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                             />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent group-hover:from-black/20 transition-all duration-300" />
                             {descuentos.length > 0 && (
-                              <Badge className="absolute top-3 right-3 bg-primary text-white">
+                              <Badge className="absolute top-3 right-3 bg-primary text-white shadow-lg animate-in fade-in slide-in-from-right-4 duration-500">
                                 {descuentos.length} {descuentos.length === 1 ? 'Beneficio' : 'Beneficios'}
                               </Badge>
                             )}
@@ -417,7 +452,7 @@ export function BeneficiosPage() {
                         <div className="p-6">
                           {/* Logo y Nombre */}
                           <div className="flex items-center gap-3 mb-4">
-                            <Avatar className="w-16 h-16 border-2 border-primary/20 rounded-lg">
+                            <Avatar className="w-16 h-16 border-2 border-primary/20 rounded-lg group-hover:border-primary group-hover:scale-110 transition-all duration-300">
                               <AvatarImage 
                                 src={getImageUrl(empresa.logoUrl)} 
                                 className="object-contain p-1"
@@ -468,14 +503,14 @@ export function BeneficiosPage() {
                             </div>
                           )}
 
-                          {/* Botón */}
+                          {/* Botón Ver Detalles */}
                           <Button
                             variant="outline"
-                            className="w-full border-primary text-primary hover:bg-primary hover:text-white"
+                            className="w-full border-primary text-primary hover:bg-emerald-800 hover:text-white  transition-colors"
                             onClick={() => handleViewBeneficios(empresa)}
                           >
-                            <Gift className="w-4 h-4 mr-2" />
-                            Ver Cupón
+                            <Eye className="w-4 h-4 mr-2" />
+                            Ver Detalles
                           </Button>
                         </div>
                       </div>

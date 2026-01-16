@@ -15,9 +15,11 @@ export const ROUTES = {
   
   // Auth
   LOGIN: '/login',
+  OAUTH2_CALLBACK: '/oauth2/callback',
   
-  // Oficina Virtual (Privadas)
+  // Oficina Virtual (Privadas - ROLE_SOCIO)
   VIRTUAL_OFFICE: '/oficina-virtual',
+  DASHBOARD: '/oficina-virtual/dashboard',
   VIRTUAL_OFFICE_DASHBOARD: '/oficina-virtual/dashboard',
   VIRTUAL_OFFICE_PERFIL: '/oficina-virtual/perfil',
   VIRTUAL_OFFICE_CREDENCIAL: '/oficina-virtual/credencial',
@@ -25,8 +27,9 @@ export const ROUTES = {
   VIRTUAL_OFFICE_DOCUMENTOS: '/oficina-virtual/documentos',
   VIRTUAL_OFFICE_PAGOS: '/oficina-virtual/pagos',
   
-  // Admin (Privadas)
+  // Admin (Privadas - ROLE_ADMIN)
   ADMIN: '/admin',
+  ADMIN_DASHBOARD: '/admin/dashboard',
   ADMIN_SOCIOS: '/admin/socios',
   ADMIN_EMPRESAS: '/admin/empresas',
   ADMIN_CMS: '/admin/cms',
