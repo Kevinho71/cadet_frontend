@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion } from 'motion/react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -13,6 +14,18 @@ import {
   Users,
 } from 'lucide-react';
 import { REQUISITOS_AFILIACION, PASOS_COLEGIATURA } from '@/shared/constants/mockData';
+
+const sectionVariants = {
+  hidden: { opacity: 0, y: 50 },
+  visible: { 
+    opacity: 1, 
+    y: 0,
+    transition: {
+      duration: 0.6,
+      ease: [0.22, 1, 0.36, 1]
+    }
+  }
+};
 
 export function AfiliacionPage() {
   const [formData, setFormData] = useState({
@@ -80,7 +93,13 @@ export function AfiliacionPage() {
       </section>
 
       {/* Requisitos Section */}
-      <section className="py-16 bg-white">
+      <motion.section 
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={sectionVariants}
+        className="py-16 bg-white"
+      >
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
             <div className="text-center mb-12">
@@ -115,10 +134,16 @@ export function AfiliacionPage() {
             </div>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Ruta de Colegiatura */}
-      <section className="py-16 bg-gray-50">
+      <motion.section 
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={sectionVariants}
+        className="py-16 bg-gray-50"
+      >
         <div className="container mx-auto px-4">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-12">
@@ -152,10 +177,16 @@ export function AfiliacionPage() {
             </div>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Inversión Profesional */}
-      <section className="py-16 bg-white">
+      <motion.section 
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={sectionVariants}
+        className="py-16 bg-white"
+      >
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mx-auto">
             <div className="border border-gray-200 rounded-2xl p-8 md:p-12">
@@ -188,10 +219,16 @@ export function AfiliacionPage() {
             </div>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Contact Form */}
-      <section className="py-16 bg-gradient-to-br from-green-50 to-emerald-50">
+      <motion.section 
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={sectionVariants}
+        className="py-16 bg-gradient-to-br from-green-50 to-emerald-50"
+      >
         <div className="container mx-auto px-4">
           <div className="max-w-2xl mx-auto">
             <div className="bg-white rounded-2xl shadow-lg p-8 md:p-12">
@@ -290,7 +327,7 @@ export function AfiliacionPage() {
             </div>
           </div>
         </div>
-      </section>
+      </motion.section>
     </div>
   );
 }

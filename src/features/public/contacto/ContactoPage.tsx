@@ -1,10 +1,23 @@
 import { useState } from 'react';
+import { motion } from 'motion/react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { MapPin, Phone, Mail, Clock, Send, Building2 } from 'lucide-react';
 import { CONTACTO } from '@/shared/constants/mockData';
+
+const sectionVariants = {
+  hidden: { opacity: 0, y: 50 },
+  visible: { 
+    opacity: 1, 
+    y: 0,
+    transition: {
+      duration: 0.6,
+      ease: [0.22, 1, 0.36, 1]
+    }
+  }
+};
 
 export function ContactoPage() {
   const [formData, setFormData] = useState({
@@ -67,7 +80,13 @@ export function ContactoPage() {
       </section>
 
       {/* Main Content */}
-      <section className="py-16 -mt-10 relative z-20">
+      <motion.section 
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={sectionVariants}
+        className="py-16 -mt-10 relative z-20"
+      >
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
             
@@ -235,10 +254,16 @@ export function ContactoPage() {
             </div>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Sección Mapa - Full Width (Solución al error visual) */}
-      <section className="py-12 bg-white border-t border-slate-100">
+      <motion.section 
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={sectionVariants}
+        className="py-12 bg-white border-t border-slate-100"
+      >
         <div className="container mx-auto px-4">
             <div className="text-center mb-8">
                 <h3 className="text-xl font-bold text-slate-900">Nuestra Ubicación</h3>
@@ -260,7 +285,7 @@ export function ContactoPage() {
                 <div className="absolute inset-0 bg-slate-900/5 pointer-events-none group-hover:bg-transparent transition-colors duration-500" />
             </div>
         </div>
-      </section>
+      </motion.section>
     </div>
   );
 }

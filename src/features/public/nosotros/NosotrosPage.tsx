@@ -1,3 +1,4 @@
+import { motion } from 'motion/react';
 import { Target, Eye, ShieldCheck, Calendar, Award, Users } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { INSTITUCION, STATS, DIRECTORIO_EJECUTIVO, HISTORIA } from '@/shared/constants/mockData';
@@ -8,6 +9,18 @@ const memberImages = [
   'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=388&auto=format&fit=crop',
   'https://images.unsplash.com/photo-1556157382-97eda2f9e2bf?q=80&w=387&auto=format&fit=crop',
 ];
+
+const sectionVariants = {
+  hidden: { opacity: 0, y: 50 },
+  visible: { 
+    opacity: 1, 
+    y: 0,
+    transition: {
+      duration: 0.6,
+      ease: [0.22, 1, 0.36, 1]
+    }
+  }
+};
 
 export function NosotrosPage() {
   return (
@@ -38,7 +51,13 @@ export function NosotrosPage() {
       </section>
 
       {/* Misión, Visión, Valores */}
-      <section className="py-20 bg-white">
+      <motion.section 
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={sectionVariants}
+        className="py-20 bg-white"
+      >
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="bg-white border border-gray-200 rounded-2xl p-8 shadow-md hover:shadow-xl transition-shadow">
@@ -78,10 +97,16 @@ export function NosotrosPage() {
             </div>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Stats */}
-      <section className="py-16 bg-gray-50">
+      <motion.section 
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={sectionVariants}
+        className="py-16 bg-gray-50"
+      >
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
@@ -102,10 +127,16 @@ export function NosotrosPage() {
             ))}
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Directorio Ejecutivo */}
-      <section className="py-20 bg-white">
+      <motion.section 
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={sectionVariants}
+        className="py-20 bg-white"
+      >
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
@@ -139,10 +170,16 @@ export function NosotrosPage() {
             ))}
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Historia */}
-      <section className="py-20 bg-gradient-to-br from-green-50 to-emerald-50">
+      <motion.section 
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={sectionVariants}
+        className="py-20 bg-gradient-to-br from-green-50 to-emerald-50"
+      >
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
@@ -172,7 +209,7 @@ export function NosotrosPage() {
             </div>
           </div>
         </div>
-      </section>
+      </motion.section>
     </div>
   );
 }

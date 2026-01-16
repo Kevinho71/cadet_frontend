@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { motion } from 'motion/react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
@@ -25,6 +26,18 @@ import { perfilService } from '@/shared/api/perfilService';
 import { catalogsService } from '@/shared/api/catalogsService';
 import type { PerfilSocioResponseDTO, SectorResponseDTO, EspecialidadResponseDTO } from '@/shared/types/api.types';
 import env from '@/config/env';
+
+const sectionVariants = {
+  hidden: { opacity: 0, y: 50 },
+  visible: { 
+    opacity: 1, 
+    y: 0,
+    transition: {
+      duration: 0.6,
+      ease: [0.22, 1, 0.36, 1]
+    }
+  }
+};
 
 export function DirectorioPage() {
   const [perfiles, setPerfiles] = useState<PerfilSocioResponseDTO[]>([]);
@@ -520,7 +533,13 @@ export function DirectorioPage() {
       </section>
 
       {/* Filtros por Sector y Especialidad */}
-      <section className="py-8 bg-white border-b">
+      <motion.section 
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={sectionVariants}
+        className="py-8 bg-white border-b"
+      >
         <div className="container mx-auto px-4">
           <div className="flex items-center gap-3 mb-4">
             <Filter className="w-5 h-5 text-gray-600" />
@@ -629,10 +648,16 @@ export function DirectorioPage() {
             </div>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* Resultados */}
-      <section className="py-16 bg-gray-100">
+      <motion.section 
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={sectionVariants}
+        className="py-16 bg-gray-100"
+      >
         <div className="container mx-auto px-4">
           {loading ? (
             <div className="text-center py-12">
@@ -762,7 +787,7 @@ export function DirectorioPage() {
             </>
           )}
         </div>
-      </section>
+      </motion.section>
     </div>
   );
 }

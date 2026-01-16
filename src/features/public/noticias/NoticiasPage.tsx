@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion } from 'motion/react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Calendar, Clock, ArrowRight, Search } from 'lucide-react';
@@ -21,6 +22,18 @@ const eventImages = [
 ];
 
 const categorias = ['Todas', 'Institucional', 'Capacitación', 'Eventos', 'Convenios'];
+
+const sectionVariants = {
+  hidden: { opacity: 0, y: 50 },
+  visible: { 
+    opacity: 1, 
+    y: 0,
+    transition: {
+      duration: 0.6,
+      ease: [0.22, 1, 0.36, 1]
+    }
+  }
+};
 
 export function NoticiasPage() {
   const [selectedCategory, setSelectedCategory] = useState('Todas');
@@ -80,7 +93,13 @@ export function NoticiasPage() {
       </section>
 
       {/* Category Filters */}
-      <section className="py-8 bg-white border-b">
+      <motion.section 
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={sectionVariants}
+        className="py-8 bg-white border-b"
+      >
         <div className="container mx-auto px-4">
           <div className="flex flex-wrap gap-3 justify-center">
             {categorias.map((categoria) => (
@@ -99,10 +118,16 @@ export function NoticiasPage() {
             ))}
           </div>
         </div>
-      </section>
+      </motion.section>
 
-      {/* News Grid */}
-      <section className="py-16 bg-white">
+      {/* Noticias Grid */}
+      <motion.section 
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={sectionVariants}
+        className="py-16 bg-white"
+      >
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">
@@ -162,10 +187,16 @@ export function NoticiasPage() {
             </div>
           )}
         </div>
-      </section>
+      </motion.section>
 
       {/* Eventos Próximos */}
-      <section className="py-16 bg-gray-50">
+      <motion.section 
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={sectionVariants}
+        className="py-16 bg-gray-50"
+      >
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
@@ -214,7 +245,7 @@ export function NoticiasPage() {
             ))}
           </div>
         </div>
-      </section>
+      </motion.section>
     </div>
   );
 }

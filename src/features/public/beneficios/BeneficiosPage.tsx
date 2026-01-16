@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { motion } from 'motion/react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
@@ -20,6 +21,18 @@ import {
 import { catalogoService } from '@/shared/api/catalogoService';
 import type { CatalogoResponseDTO } from '@/shared/types/api.types';
 import env from '@/config/env';
+
+const sectionVariants = {
+  hidden: { opacity: 0, y: 50 },
+  visible: { 
+    opacity: 1, 
+    y: 0,
+    transition: {
+      duration: 0.6,
+      ease: [0.22, 1, 0.36, 1]
+    }
+  }
+};
 
 export function BeneficiosPage() {
   const [empresas, setEmpresas] = useState<CatalogoResponseDTO[]>([]);
@@ -393,7 +406,13 @@ export function BeneficiosPage() {
       </section>
 
       {/* Resultados */}
-      <section className="py-16 bg-gray-50">
+      <motion.section 
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.2 }}
+        variants={sectionVariants}
+        className="py-16 bg-gray-50"
+      >
         <div className="container mx-auto px-4">
           {loading ? (
             <div className="text-center py-12">
@@ -521,7 +540,7 @@ export function BeneficiosPage() {
             </>
           )}
         </div>
-      </section>
+      </motion.section>
     </div>
   );
 }
